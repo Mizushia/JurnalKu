@@ -1,19 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daftar Siswa - Jurnalku</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg-splash: #EAE5D0;
       --maroon: #5C3A3A;
       --brown: #7A5C4B;
-      --red-pastel: #e28787; /* <-- Warna tombol */
+      --red-pastel: #e28787;
       --cream: #FFFFFF;
       --font-brown: #5C3A3A;
-      --bubble1: #D47A6A; /* <-- Warna bubble 1 */
-      --bubble2: #8B5E5E; /* <-- Warna bubble 2 */
+      --bubble1: #D47A6A;
+      --bubble2: #8B5E5E;
     }
 
     * {
@@ -23,171 +27,283 @@
       font-family: 'Poppins', sans-serif;
     }
 
-    body {
-      background-color: var(--bg-splash);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      position: relative;
+    html {
+      min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
-      padding: 2rem;
     }
 
+    body {
+      background-color: var(--bg-splash);
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      padding: 115px 20px 40px;
+    }
+
+    /* DEKORASI BUBBLE */
     .decoration {
       position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
-      top: 0;
-      left: 0;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
+      overflow: hidden;
     }
 
     .bubble {
       position: absolute;
       border-radius: 50%;
-      opacity: 1.0;
+      opacity: 1;
     }
 
-    .bubble:nth-child(1) { width: 150px; height: 150px; top: -50px; left: -50px; background-color: var(--bubble1); }
-    .bubble:nth-child(2) { width: 60px; height: 60px; top: 100px; left: -30px; background-color: var(--bubble2); }
-    .bubble:nth-child(3) { width: 120px; height: 120px; top: 200px; left: -40px; background-color: var(--bubble1); }
-    .bubble:nth-child(4) { width: 50px; height: 50px; top: 300px; left: -20px; background-color: var(--bubble2); }
-    .bubble:nth-child(5) { width: 100px; height: 100px; bottom: -40px; right: -30px; background-color: var(--bubble1); }
-    .bubble:nth-child(6) { width: 70px; height: 70px; bottom: 150px; right: -20px; background-color: var(--bubble2); }
-    .bubble:nth-child(7) { width: 130px; height: 130px; bottom: 250px; right: -50px; background-color: var(--bubble1); }
-    .bubble:nth-child(8) { width: 50px; height: 50px; bottom: 350px; right: -10px; background-color: var(--bubble2); }
+    .bubble:nth-child(1) {
+      width: 150px;
+      height: 150px;
+      top: -50px;
+      left: -50px;
+      background-color: var(--bubble1);
+    }
 
+    .bubble:nth-child(2) {
+      width: 60px;
+      height: 60px;
+      top: 100px;
+      left: -30px;
+      background-color: var(--bubble2);
+    }
+
+    .bubble:nth-child(3) {
+      width: 120px;
+      height: 120px;
+      top: 200px;
+      left: -40px;
+      background-color: var(--bubble1);
+    }
+
+    .bubble:nth-child(4) {
+      width: 50px;
+      height: 50px;
+      top: 300px;
+      left: -20px;
+      background-color: var(--bubble2);
+    }
+
+    .bubble:nth-child(5) {
+      width: 100px;
+      height: 100px;
+      bottom: -40px;
+      right: -30px;
+      background-color: var(--bubble1);
+    }
+
+    .bubble:nth-child(6) {
+      width: 70px;
+      height: 70px;
+      bottom: 150px;
+      right: -20px;
+      background-color: var(--bubble2);
+    }
+
+    .bubble:nth-child(7) {
+      width: 130px;
+      height: 130px;
+      bottom: 250px;
+      right: -50px;
+      background-color: var(--bubble1);
+    }
+
+    .bubble:nth-child(8) {
+      width: 50px;
+      height: 50px;
+      bottom: 350px;
+      right: -10px;
+      background-color: var(--bubble2);
+    }
+
+    /* LOGO */
     .logo-container {
       position: absolute;
-      top: 20px;
+      top: 15px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
+      z-index: 2;
     }
 
     .logo {
-      width: 200px; /* <-- Ganti ukuran logo */
+      width: 120px;
       height: auto;
       filter: drop-shadow(0 5px 15px rgba(0,0,0,0.05));
     }
 
+    /* TOMBOL KEMBALI */
     .back-btn {
-      position: absolute;
+      position: fixed;
       top: 20px;
       right: 20px;
       padding: 0.5rem 1rem;
-      background-color: var(--maroon); /* <-- Warna tombol tetap maroon (siswa) */
+      background-color: var(--maroon);
       color: var(--cream);
       border: none;
       border-radius: 20px;
       font-weight: 600;
       cursor: pointer;
+      z-index: 10;
     }
 
+    /* FORM */
     .form-container {
       background-color: transparent;
-      padding: 2.5rem;
+      padding: 0 1.5rem;
       border-radius: 15px;
       width: 100%;
       max-width: 400px;
       text-align: center;
-      margin-top: 5rem; /* <-- Jarak dari atas */
-      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
       flex-shrink: 0;
     }
 
     .input-group {
       margin-bottom: 1.2rem;
+      width: 100%;
     }
 
     input {
       width: 100%;
       padding: 0.9rem 1.2rem;
-      border: 2px solid var(--maroon); /* <-- Border input warna maroon (siswa) */
+      border: 2px solid var(--maroon);
       border-radius: 25px;
       font-size: 1rem;
       background-color: transparent;
       color: var(--font-brown);
       font-weight: 500;
+      outline: none;
     }
 
     input::placeholder {
       color: #aaa;
     }
 
+    input:focus {
+      border-color: var(--red-pastel);
+    }
+
+    /* TOMBOL DAFTAR */
     .submit-btn {
+      display: block;
       width: 60%;
       padding: 0.9rem;
-      background-color: var(--red-pastel); /* <-- Warna tombol tetap merah pastel */
+      background-color: var(--red-pastel);
       color: var(--cream);
       border: none;
       border-radius: 25px;
       font-size: 1.1rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 1.8rem;
+      margin: 1.8rem auto 0;
+      position: relative;
+      z-index: 5;
     }
 
     .submit-btn:hover {
       background-color: #ff8080;
     }
 
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* LINK LOGIN */
+    .login-text {
+      margin-top: 1.5rem;
+      padding-bottom: 10px;
+      color: var(--font-brown);
+      font-size: 0.9rem;
+    }
+
+    .login-text a {
+      color: var(--maroon);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    /* PESAN */
     .error {
       color: red;
-      margin-top: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
     }
 
     .success {
       color: green;
-      margin-top: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
     }
 
-   @media (max-width: 600px) {
-  body {
-    align-items: flex-start;
-    padding: 1rem;
-    overflow-y: auto;
-  }
+    /* RESPONSIVE HP */
+    @media (max-width: 600px) {
+      body {
+        padding: 100px 15px 35px;
+      }
 
-  .form-container {
-    padding: 1.8rem;
-    margin-top: 7rem;
-    margin-bottom: 2rem;
-  }
+      .form-container {
+        padding: 0 1rem;
+        max-width: 400px;
+      }
 
-  .submit-btn {
-    width: 80%;
-    margin-top: 1.5rem;
-  }
+      .logo {
+        width: 100px;
+      }
 
-  .back-btn {
-    top: 15px;
-    right: 15px;
-    padding: 0.4rem 0.8rem;
-    font-size: 0.8rem;
-  }
+      .submit-btn {
+        width: 80%;
+        margin-top: 1.5rem;
+      }
 
-  .logo {
-    width: 100px;
-  }
+      .back-btn {
+        top: 15px;
+        right: 15px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
 
-  .bubble {
-    opacity: 0.6;
-  }
-}
+      .bubble {
+        opacity: 0.6;
+      }
 
-      .bubble:nth-child(1) { width: 100px; height: 100px; top: -30px; left: -30px; }
-      .bubble:nth-child(5) { width: 80px; height: 80px; bottom: -20px; right: -20px; }
-    
-    
+      .bubble:nth-child(1) {
+        width: 100px;
+        height: 100px;
+        top: -30px;
+        left: -30px;
+      }
+
+      .bubble:nth-child(5) {
+        width: 80px;
+        height: 80px;
+        bottom: -20px;
+        right: -20px;
+      }
+    }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  
+
+  <!-- DEKORASI -->
   <div class="decoration">
     <div class="bubble"></div>
     <div class="bubble"></div>
@@ -199,82 +315,142 @@
     <div class="bubble"></div>
   </div>
 
-  <button class="back-btn" onclick="location.href='splash.html'">Kembali</button>
+  <!-- TOMBOL KEMBALI -->
+  <button class="back-btn" onclick="location.href='splash.html'">
+    ←
+  </button>
 
+  <!-- LOGO -->
   <div class="logo-container">
     <img src="splash.png" alt="Logo Jurnalku" class="logo">
   </div>
 
+  <!-- FORM PENDAFTARAN -->
   <div class="form-container">
-    <div id="message"></div>
-    <form id="registerForm">
-      <div class="input-group">
-        <input type="text" id="nama" placeholder="Nama Lengkap" required>
-      </div>
-      <div class="input-group">
-        <input type="text" id="nis" placeholder="NIS" required>
-      </div>
-      <div class="input-group">
-        <input type="text" id="jurusan" placeholder="Jurusan/Program Keahlian" required>
-      </div>
-      <div class="input-group">
-        <input type="text" id="kelas" placeholder="Kelas (misal: XI PPLG 2)" required>
-      </div>
-      <div class="input-group">
-        <input type="text" id="perusahaan" placeholder="Nama Perusahaan/Industri" required>
-      </div>
-      <div class="input-group">
-        <input type="password" id="password" placeholder="Password" required>
-      </div>
-      <button type="submit" class="submit-btn">Daftar</button>
-    </form>
-    <p style="margin-top: 1rem;">
-      Sudah punya akun? <a href="login-siswa.html" style="color: var(--maroon); text-decoration: underline;">Login di sini</a>
-    </p>
-  </div>
-  
 
+    <div id="message"></div>
+
+    <form id="registerForm">
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="nama"
+          placeholder="Nama Lengkap"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="nis"
+          placeholder="NIS"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="jurusan"
+          placeholder="Jurusan/Program Keahlian"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="kelas"
+          placeholder="Kelas (misal: XI PPLG 2)"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="perusahaan"
+          placeholder="Nama Perusahaan/Industri"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Daftar
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Sudah punya akun?
+      <a href="login-siswa.html">Login di sini</a>
+    </p>
+
+  </div>
+
+  <!-- JAVASCRIPT PENDAFTARAN -->
   <script>
     document.getElementById('registerForm').addEventListener('submit', function(e) {
+
       e.preventDefault();
 
-      const nama = document.getElementById('nama').value;
-      const nis = document.getElementById('nis').value;
-      const jurusan = document.getElementById('jurusan').value;
-      const kelas = document.getElementById('kelas').value;
-      const perusahaan = document.getElementById('perusahaan').value; 
+      const nama = document.getElementById('nama').value.trim();
+      const nis = document.getElementById('nis').value.trim();
+      const jurusan = document.getElementById('jurusan').value.trim();
+      const kelas = document.getElementById('kelas').value.trim();
+      const perusahaan = document.getElementById('perusahaan').value.trim();
       const password = document.getElementById('password').value;
 
       // Ambil data dari localStorage
-      const users = JSON.parse(localStorage.getItem('users')) || [];
+      let users = JSON.parse(localStorage.getItem('users')) || [];
 
-      // Cek apakah NIS sudah ada
+      // Cek NIS yang sudah terdaftar
       const existingUser = users.find(u => u.nis === nis);
+
       if (existingUser) {
-        document.getElementById('message').innerHTML = '<div class="error">NIS sudah terdaftar!</div>';
+        document.getElementById('message').innerHTML =
+          '<div class="error">NIS sudah terdaftar!</div>';
         return;
       }
 
-      // Tambahkan user baru
+      // Simpan akun baru
       users.push({
-        nama,
-        nis,
-        jurusan,
-        kelas,
-        perusahaan,
-        password,
+        nama: nama,
+        nis: nis,
+        jurusan: jurusan,
+        kelas: kelas,
+        perusahaan: perusahaan,
+        password: password,
         role: 'siswa'
       });
+
       localStorage.setItem('users', JSON.stringify(users));
 
-      document.getElementById('message').innerHTML = '<div class="success">Akun berhasil dibuat! Silakan login.</div>';
+      // Tampilkan pesan berhasil
+      document.getElementById('message').innerHTML =
+        '<div class="success">Akun berhasil dibuat! Silakan login.</div>';
+
+      // Kosongkan form
       document.getElementById('registerForm').reset();
 
-      // Redirect ke login setelah 2 detik
+      // Arahkan ke halaman login setelah 2 detik
       setTimeout(() => {
         window.location.href = 'login-siswa.html';
       }, 2000);
+
     });
   </script>
+
 </body>
 </html>
