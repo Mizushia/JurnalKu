@@ -30,14 +30,17 @@
       align-items: center;
       min-height: 100vh;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       padding: 2rem;
     }
 
     .decoration {
-      position: absolute;
+      position: fixed;
       width: 100%;
       height: 100%;
+      top: 0;
+      left: 0;
       pointer-events: none;
       z-index: -1;
     }
@@ -66,27 +69,23 @@
     }
 
     .logo {
-      width: 200px; 
+      width: 200px; /* <-- Ganti ukuran logo */
       height: auto;
       filter: drop-shadow(0 5px 15px rgba(0,0,0,0.05));
     }
 
     .back-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  padding: 0.5rem 1rem;
-  background-color: var(--maroon);
-  color: var(--cream);
-  border: none;
-  border-radius: 20px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 0.5rem 1rem;
+      background-color: var(--maroon); /* <-- Warna tombol tetap maroon (siswa) */
+      color: var(--cream);
+      border: none;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .form-container {
       background-color: transparent;
@@ -95,7 +94,9 @@
       width: 100%;
       max-width: 400px;
       text-align: center;
-      margin-top: 3rem; 
+      margin-top: 5rem; /* <-- Jarak dari atas */
+      margin-bottom: 2rem;
+      flex-shrink: 0;
     }
 
     .input-group {
@@ -105,7 +106,7 @@
     input {
       width: 100%;
       padding: 0.9rem 1.2rem;
-      border: 2px solid var(--maroon); 
+      border: 2px solid var(--maroon); /* <-- Border input warna maroon (siswa) */
       border-radius: 25px;
       font-size: 1rem;
       background-color: transparent;
@@ -120,7 +121,7 @@
     .submit-btn {
       width: 60%;
       padding: 0.9rem;
-      background-color: var(--red-pastel); 
+      background-color: var(--red-pastel); /* <-- Warna tombol tetap merah pastel */
       color: var(--cream);
       border: none;
       border-radius: 25px;
@@ -144,38 +145,46 @@
       margin-top: 1rem;
     }
 
-    @media (max-width: 600px) {
-      .form-container {
-        padding: 1.8rem;
-      }
+   @media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+    padding: 1rem;
+    overflow-y: auto;
+  }
 
-      .submit-btn {
-        width: 80%;
-        margin-top: 1.5rem;
-      }
+  .form-container {
+    padding: 1.8rem;
+    margin-top: 7rem;
+    margin-bottom: 2rem;
+  }
 
-      .back-btn {
-        top: 15px;
-        right: 15px;
-        padding: 0.4rem 0.8rem;
-        font-size: 0.8rem;
-      }
+  .submit-btn {
+    width: 80%;
+    margin-top: 1.5rem;
+  }
 
-      .logo {
-        width: 100px;
-      }
+  .back-btn {
+    top: 15px;
+    right: 15px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
 
-      .bubble {
-        opacity: 0.6;
-      }
+  .logo {
+    width: 100px;
+  }
+
+  .bubble {
+    opacity: 0.6;
+  }
+}
 
       .bubble:nth-child(1) { width: 100px; height: 100px; top: -30px; left: -30px; }
       .bubble:nth-child(5) { width: 80px; height: 80px; bottom: -20px; right: -20px; }
-    }
+    
+    
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
   
@@ -190,9 +199,7 @@
     <div class="bubble"></div>
   </div>
 
-  <button class="back-btn" onclick="location.href='index.html'">
-     <i class="fas fa-arrow-left"></i>
-</button>
+  <button class="back-btn" onclick="location.href='splash.html'">Kembali</button>
 
   <div class="logo-container">
     <img src="splash.png" alt="Logo Jurnalku" class="logo">
@@ -263,7 +270,7 @@
       document.getElementById('message').innerHTML = '<div class="success">Akun berhasil dibuat! Silakan login.</div>';
       document.getElementById('registerForm').reset();
 
-      
+      // Redirect ke login setelah 2 detik
       setTimeout(() => {
         window.location.href = 'login-siswa.html';
       }, 2000);
